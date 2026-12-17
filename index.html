@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Cowork for Ricoh's leaders · Prompt guide</title>
+<style>
+:root {
+  --paper:#F2F2F0; --deep:#E4E4E0; --card:#FFFFFF; --ink:#111111; --soft:#3F3F3F; --faint:#5A5A5A;
+  --hair:#D8D8D4; --red:#CF122E; --maroon:#7A0311; --wash:#F9E3E6; --tint:#D48992;
+  --display:"Segoe UI Semibold","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:Consolas,"Cascadia Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#161616; --deep:#232323; --card:#1E1E1E; --ink:#F2F2F0; --soft:#D0D0CC; --faint:#A8A8A4;
+          --hair:#3A3A38; --red:#FF5A6E; --maroon:#FF8A98; --wash:#3A1A1F; --tint:#8A3A45; }
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-block-start:72px; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:17px; line-height:1.55; }
+a { color:var(--red); }
+.wrap { max-inline-size:1180px; margin-inline:auto; padding-inline:32px; }
+header.hero { padding-block:64px 48px; }
+.eyebrow { font-family:var(--display); font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin:0 0 14px; }
+.rule { inline-size:80px; block-size:3px; background:var(--red); margin-block-end:36px; }
+h1 { font-family:var(--display); font-weight:600; font-size:clamp(36px,6vw,64px); line-height:1.08; margin:0 0 20px; letter-spacing:-.01em; }
+h1 em { font-style:normal; color:var(--red); }
+.sub { font-size:20px; color:var(--soft); max-inline-size:760px; margin:0 0 32px; }
+.premise { background:var(--card); border:1px solid var(--hair); border-inline-start:4px solid var(--red); padding:20px 24px; max-inline-size:620px; font-size:18px; }
+nav.top { position:sticky; inset-block-start:0; z-index:10; background:var(--paper); border-block-end:1px solid var(--hair); }
+nav.top .wrap { display:flex; gap:28px; overflow-x:auto; padding-block:16px; }
+nav.top a { color:var(--soft); text-decoration:none; font-family:var(--display); font-size:15px; white-space:nowrap; }
+nav.top a:hover, nav.top a:focus-visible { color:var(--red); }
+section.block { padding-block:56px; border-block-end:1px solid var(--hair); }
+h2 { font-family:var(--display); font-weight:600; font-size:34px; line-height:1.15; margin:0 0 8px; }
+.section-sub { color:var(--soft); font-size:18px; margin:0 0 32px; max-inline-size:780px; }
+.tips { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+.tips li, .steps li { display:flex; gap:14px; align-items:flex-start; }
+.tips li { background:var(--card); border:1px solid var(--hair); padding:20px; }
+.num { flex:0 0 auto; inline-size:32px; block-size:32px; border-radius:50%; background:var(--red); color:#fff; font-family:var(--display); font-size:15px; display:grid; place-items:center; }
+.tips strong, .steps strong { display:block; font-family:var(--display); font-weight:600; font-size:17px; }
+.tips span:not(.num), .steps span:not(.num) { color:var(--soft); font-size:15px; }
+.scenario { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:28px; background:var(--card); border:1px solid var(--hair); padding:32px; margin-block-end:28px; }
+.chip { display:inline-block; font-family:var(--display); font-size:12px; letter-spacing:.16em; color:var(--red); background:var(--wash); border:1px solid var(--tint); padding:5px 12px; }
+.scenario h3 { font-family:var(--display); font-weight:600; font-size:26px; margin:14px 0 8px; }
+.lede { color:var(--soft); margin:0 0 20px; }
+.steps { list-style:none; padding:0; margin:0 0 20px; display:grid; gap:14px; }
+.steps .num { inline-size:28px; block-size:28px; font-size:14px; }
+.measure { margin:0; padding:14px 16px; background:var(--deep); font-size:15px; color:var(--ink); }
+.measure span { display:block; font-family:var(--display); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin-block-end:2px; }
+.scenario-prompts { display:grid; gap:14px; align-content:start; }
+.prompt { background:var(--paper); border:1px solid var(--hair); padding:16px 18px; }
+.scenario-prompts .prompt:first-child { background:var(--wash); border-color:var(--tint); }
+.prompt-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-block-end:8px; }
+.prompt-label { font-family:var(--display); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--maroon); }
+.prompt-text { margin:0; font-size:16px; white-space:pre-wrap; }
+button.copy { font:inherit; font-family:var(--display); font-size:14px; color:#fff; background:var(--red); border:0; padding:6px 16px; cursor:pointer; min-inline-size:84px; }
+button.copy:hover { background:var(--maroon); }
+button.copy.done { background:var(--ink); color:var(--paper); }
+button:focus-visible { outline:3px solid var(--tint); outline-offset:2px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-block-end:28px; }
+.filter { font:inherit; font-family:var(--display); font-size:15px; background:var(--card); color:var(--soft); border:1px solid var(--hair); padding:8px 16px; cursor:pointer; }
+.filter.active { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.search { flex:1 1 220px; font:inherit; font-size:16px; padding:8px 14px; border:1px solid var(--hair); background:var(--card); color:var(--ink); min-inline-size:200px; }
+.role-group { margin-block-end:36px; }
+.role-group h3 { font-family:var(--display); font-weight:600; font-size:22px; margin:0 0 14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
+.grid .prompt { background:var(--card); }
+.empty { color:var(--soft); display:none; }
+.fit { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.fit > div { background:var(--card); border:1px solid var(--hair); padding:28px; }
+.fit > div.start { background:var(--wash); border-color:var(--tint); }
+.fit h3 { font-family:var(--display); font-weight:600; font-size:24px; margin:12px 0 12px; }
+.fit ul { margin:0; padding-inline-start:22px; }
+.fit li { margin-block-end:6px; }
+.chip.grey { color:var(--soft); background:var(--deep); border-color:var(--hair); }
+.both { margin-block-start:24px; background:var(--deep); padding:20px 24px; font-size:18px; }
+footer { padding-block:40px 64px; color:var(--faint); font-size:14px; }
+footer p { margin:0 0 8px; max-inline-size:860px; }
+@media (max-width:860px) {
+  .scenario, .fit { grid-template-columns:1fr; }
+  .wrap { padding-inline:20px; }
+  .grid { grid-template-columns:1fr; }
+}
+@media print {
+  nav.top, button.copy, .toolbar { display:none; }
+  .scenario { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Microsoft &nbsp;×&nbsp; Ricoh &nbsp;·&nbsp; Cowork prompt guide</p>
+  <div class="rule"></div>
+  <h1>Putting Cowork to work for<br><em>Ricoh's leaders</em></h1>
+  <p class="sub">Copy-ready prompts for finance, the leadership team and the board. Use them in the session, then keep tinkering after it.</p>
+  <div class="premise">Cowork takes a leader's recurring, multi-source work and returns a finished deliverable for you to review.</div>
+</div></header>
+
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a href="#how">How to use</a><a href="#finance">Finance</a><a href="#leadership">Leadership &amp; board</a><a href="#more">More prompts</a><a href="#fit">Cowork or an agent</a>
+</div></nav>
+
+<main>
+<section class="block" id="how"><div class="wrap">
+  <h2>How to use these prompts</h2>
+  <p class="section-sub">Each card has a starting prompt, then variations that go further. Select <strong>Copy</strong>, paste it into Cowork, and make it yours.</p>
+  <ol class="tips"><li><span class="num">1</span><div><strong>Fill in the brackets</strong><span>Replace anything in [brackets] with your own period, entities, folders or thresholds.</span></div></li><li><span class="num">2</span><div><strong>Share the files</strong><span>Point Cowork at the exports, decks and folders it should use; it works from what you can already access.</span></div></li><li><span class="num">3</span><div><strong>Review before it goes out</strong><span>Ask for drafts. Nothing is sent or posted unless you approve it, and you own every conclusion.</span></div></li><li><span class="num">4</span><div><strong>Make it recurring</strong><span>Once a prompt works, ask Cowork to run it on a schedule or save it as a skill your team can reuse.</span></div></li></ol>
+</div></section>
+
+<section class="block" id="finance"><div class="wrap">
+  <h2>Finance is where Cowork lands first</h2>
+  <p class="section-sub">Two accounting and FP&amp;A scenarios peers run today.</p>
+  <article class="scenario" id="s0">
+  <div class="scenario-intro">
+    <span class="chip">CLOSE &amp; REPORTING</span>
+    <h3>Close &amp; flash brief</h3>
+    <p class="lede">A daily view during close: task status, flash results, open judgments and reconciliation gaps, pulled from exports, checklists and email.</p>
+    <ol class="steps"><li><span class="num">1</span><div><strong>Gather</strong><span>Trial balance and checklist exports, reconciliations, controller mail and Teams.</span></div></li><li><span class="num">2</span><div><strong>Connect</strong><span>Ties each item to entity, account and owner; separates timing noise from real issues.</span></div></li><li><span class="num">3</span><div><strong>Draft</strong><span>Close status, flash results, open judgments and accruals, plus draft owner requests.</span></div></li><li><span class="num">4</span><div><strong>Review</strong><span>You approve every request. Nothing goes out until you say so.</span></div></li></ol>
+    <p class="measure"><span>Measure it</span>[Days to close today] · [Late adjustments after flash]</p>
+  </div>
+  <div class="scenario-prompts"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Start here</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build my Close &amp; Flash brief for [Period] across [Entities]. Use the trial balance exports, close checklist, reconciliations and controller notes I&#x27;ve shared. Flag anything that could move revenue, margin, cash or the close calendar, and draft follow-ups for my approval.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Put it on a schedule</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">On close day [3], once actuals post, build my Close &amp; Flash brief for [Period] across [Entities] from the files in [Folder]. Show close tasks that are late, blocked or at risk, flash revenue, margin and cash versus forecast and prior period, and open judgments and accruals. Separate one-off timing noise from issues that span entities. Send the brief only to me and draft owner follow-ups for my approval; send nothing else.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Exception alert</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">During close, when a reconciliation breaks [Threshold] or a late adjustment is proposed, connect the item to its entity, account and owner. Size the exposure, separate facts from estimates, and draft a note for my controller review. Post or send nothing without my approval.</p>
+</div></div>
+</article><article class="scenario" id="s1">
+  <div class="scenario-intro">
+    <span class="chip">FP&amp;A</span>
+    <h3>Variance analysis &amp; commentary</h3>
+    <p class="lede">An analyst shares actuals and budget exports. Cowork returns a workbook with the variance bridge and draft commentary, ready to review and edit.</p>
+    <ol class="steps"><li><span class="num">1</span><div><strong>Variance summary</strong><span>Actuals vs budget by business unit, largest gaps first.</span></div></li><li><span class="num">2</span><div><strong>Driver bridge</strong><span>Volume, price, mix and cost drivers behind each variance.</span></div></li><li><span class="num">3</span><div><strong>Draft commentary</strong><span>Plain-language explanations, ready for the analyst to edit.</span></div></li><li><span class="num">4</span><div><strong>What-if tab</strong><span>One assumption changed, with its effect on the forecast.</span></div></li></ol>
+    <p class="measure"><span>Measure it</span>[Commentary hours today] · [Review rounds]</p>
+  </div>
+  <div class="scenario-prompts"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Start here</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build a variance workbook from these actuals vs budget and draft the commentary. Explain the top five drivers by business unit.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Add a what-if</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Using the variance workbook you just built, add a what-if tab: change [Assumption, e.g. volume in Business Unit X] by [Amount] and show the effect on the full-year forecast, margin and cash. List every other assumption you held constant.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Make it a skill</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Turn the steps you just followed into a reusable skill called &quot;Monthly variance commentary&quot;. It should ask for the period and the actuals and budget files, build the variance summary and driver bridge, draft commentary for the top five drivers by business unit, and list any figures it could not tie to the source.</p>
+</div></div>
+</article>
+</div></section>
+
+<section class="block" id="leadership"><div class="wrap">
+  <h2>For the leadership team and the board</h2>
+  <p class="section-sub">Two scenarios that put a leader's recurring prep on a schedule.</p>
+  <article class="scenario" id="s2">
+  <div class="scenario-intro">
+    <span class="chip">BOARD &amp; ELT</span>
+    <h3>Board &amp; ELT packs</h3>
+    <p class="lede">Board, audit committee and ELT materials, with every figure traced to its source and checked across documents.</p>
+    <ol class="steps"><li><span class="num">1</span><div><strong>Collect</strong><span>Prior packs, current financials, business unit updates and committee notes you share.</span></div></li><li><span class="num">2</span><div><strong>Reconcile</strong><span>A register of every number and its source; mismatches between documents flagged.</span></div></li><li><span class="num">3</span><div><strong>Draft</strong><span>Executive summary, key messages and likely questions.</span></div></li><li><span class="num">4</span><div><strong>Review</strong><span>You own the narrative. Nothing is distributed without your approval.</span></div></li></ol>
+    <p class="measure"><span>Measure it</span>[Prep hours per board cycle]</p>
+  </div>
+  <div class="scenario-prompts"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Start here</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build the [Quarter] board pre-read from the files I&#x27;ve shared. Keep a register of every number and its source, flag figures that differ between documents, and draft the executive summary for my review.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Anticipate the questions</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">From the [Quarter] board pre-read and last quarter&#x27;s minutes, list the ten questions directors are most likely to ask. For each, draft a short answer with the figure and source behind it, and flag where we do not yet have a good answer.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Audit committee risk brief</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Prepare my risk brief for [Audit Committee / Board Cycle]. Use the risk register, internal audit and control findings, and prior committee materials I can access. For each risk, connect the signals to a financial exposure range, our stated risk appetite, existing mitigations and the decision it implies. Place each risk as Act now, Decide this year, or Monitor. Cite every source and send it only to me.</p>
+</div></div>
+</article><article class="scenario" id="s3">
+  <div class="scenario-intro">
+    <span class="chip">LEADERSHIP</span>
+    <h3>Monday leadership brief</h3>
+    <p class="lede">The few decisions that matter this week, distilled from ops reports, mail and Teams. Read-only, sent only to you.</p>
+    <ol class="steps"><li><span class="num">1</span><div><strong>Read</strong><span>Ops reports, your calendar, mail and Teams from the past week.</span></div></li><li><span class="num">2</span><div><strong>Distill</strong><span>The three decisions that need you, and the deadlines coming up.</span></div></li><li><span class="num">3</span><div><strong>Deliver</strong><span>One page, every item linked to its source.</span></div></li><li><span class="num">4</span><div><strong>Repeat</strong><span>Runs every Monday morning; it changes nothing on its own.</span></div></li></ol>
+    <p class="measure"><span>Measure it</span>[Hours on weekly prep today]</p>
+  </div>
+  <div class="scenario-prompts"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Start here</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Summarize these 5 ops reports into the 3 things I need to decide this week.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Put it on a schedule</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Every Monday at 7:00 a.m., prepare my leadership brief for the week. Use my calendar, mail and Teams. List ELT, board and audit committee deadlines, key milestones, and decisions waiting on me, with the source for each. Keep it to one page, send it only to me, and change nothing.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Day-ahead brief</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build tomorrow&#x27;s day-ahead brief for [Executive] covering [Date]. For each meeting, show its purpose, what I must decide, say or know, the pre-reads, and open commitments to or from attendees. Mark each meeting Ready, Gaps or Unclear purpose, and flag anything that changed since the calendar was set.</p>
+</div></div>
+</article>
+</div></section>
+
+<section class="block" id="more"><div class="wrap">
+  <h2>More prompts to try</h2>
+  <p class="section-sub">Pick a role, or search. Every prompt is a starting point: change the sources, the format or the schedule until it fits how you work.</p>
+  <div class="toolbar" role="group" aria-label="Filter prompts">
+    <button type="button" class="filter active" data-filter="all" aria-pressed="true">All roles</button><button type="button" class="filter" data-filter="Controller &amp; accounting" aria-pressed="false">Controller &amp; accounting</button><button type="button" class="filter" data-filter="FP&amp;A" aria-pressed="false">FP&amp;A</button><button type="button" class="filter" data-filter="CFO" aria-pressed="false">CFO</button><button type="button" class="filter" data-filter="CEO &amp; leadership team" aria-pressed="false">CEO &amp; leadership team</button><button type="button" class="filter" data-filter="Board &amp; corporate secretary" aria-pressed="false">Board &amp; corporate secretary</button><button type="button" class="filter" data-filter="Executive assistant" aria-pressed="false">Executive assistant</button>
+    <input class="search" type="search" placeholder="Search prompts…" aria-label="Search prompts">
+  </div>
+  <section class="role-group" data-role="Controller &amp; accounting"><h3>Controller &amp; accounting</h3><div class="grid"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Reconciliation review</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Review the account reconciliations in [Folder] for [Period]. List every reconciliation with an unexplained difference above [Threshold], items aged over [60] days, and any that are missing a preparer or reviewer sign-off. Draft a follow-up note to each owner for my approval.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Journal entry scan</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Look through the journal entry listing for [Period] I&#x27;ve shared. Flag manual entries above [Threshold], entries posted after close day [X], round-number entries, and entries with thin descriptions. Summarize the patterns in a short memo; do not judge individuals.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Close retrospective</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Compare the close checklists for the last [3] months. Show which tasks were late most often, where they waited on another team, and three changes that would most shorten the close. Put it in a one-page brief with a supporting table.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Audit request tracker</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">From the auditor request list and the email threads in [Folder], build a tracker: each request, owner, due date, status and the file that answers it. Flag anything overdue or with no owner, and draft reminders for my approval.</p>
+</div></div></section><section class="role-group" data-role="FP&amp;A"><h3>FP&amp;A</h3><div class="grid"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Rolling forecast challenge</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Track the rolling forecast for [Business Units] for [Forecast Horizon]. Compare actuals and the latest forecast with prior versions and the budget. Build a bridge from prior forecast to current view by driver: volume, mix, price, cost, currency and one-time items. Flag assumptions the evidence no longer supports and list what I should challenge in the next review.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Budget submission check</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Review the budget submissions from [Business Units] in [Folder]. Check them against last year&#x27;s actuals and the planning guidance. Flag growth rates, headcount or cost assumptions that look out of line, and draft three questions for each business unit lead.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Scenario comparison</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build a workbook comparing three scenarios for [Next Fiscal Year]: base, downside ([Downside Assumption]) and upside ([Upside Assumption]). Show revenue, margin and cash for each, and the two or three assumptions that drive most of the difference.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Business review pack</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Assemble the monthly business review pack for [Business Units] from the close outputs I&#x27;ve shared. Build the P&amp;L and KPI pages, tie every figure to its source, and draft variance commentary with cited drivers. List gaps for the controllers and send the pack only to me.</p>
+</div></div></section><section class="role-group" data-role="CFO"><h3>CFO</h3><div class="grid"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Cash &amp; working capital watch</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Watch cash and working capital across [Business Units and Entities]. Show where cash is arriving later than forecast and where inventory or receivables are building. Classify each exposure On track, At risk, Slipping or Unknown, and flag contradictions between the cash forecast, aging reports and sales commitments. Never send customer or supplier communications without my approval.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Liquidity scenarios</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Simulate liquidity for [Entity Scope] over [Horizon]. Use the treasury forecast, debt and covenant terms, maturity schedules and the capital plan. Compare a baseline with a downside of [Downside Assumption]. Show headroom in each case and which funding choices keep our options open. Separate contractual facts from modeling assumptions.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Finance operating model</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Develop a finance operating model view for [Finance Scope]: where should finance spend its capacity, and where does AI change the answer? Use close calendars, the report inventory and process maps. Classify each process as Automate, Standardize, Embed or Stop. Evaluate processes and workloads, never individual employees.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Investor &amp; parent reporting</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Draft the [Quarter] results narrative for [Audience, e.g. parent company or investors] from the financials and commentary I&#x27;ve shared. Keep a register of every figure and its source, flag any figure that differs from the board pack, and list the questions we should be ready for.</p>
+</div></div></section><section class="role-group" data-role="CEO &amp; leadership team"><h3>CEO &amp; leadership team</h3><div class="grid"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Strategy offsite pre-read</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build a pre-read for the [Date] leadership offsite from the strategy documents, business unit updates and last offsite&#x27;s notes I&#x27;ve shared. Summarize where we stand against each priority, what has changed, and the five decisions the team should make. Keep it to four pages and cite each source.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Commitments tracker</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Review the last [3] ELT meeting notes and related email. List every commitment made, its owner and due date, and its current status. Flag anything overdue or with no owner. Send the tracker only to me.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Customer escalation brief</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Before my call with [Customer], pull together recent email, Teams threads, open service issues and account notes I can access. Summarize the relationship, open issues and their status, and what the customer is likely to ask. Suggest three points I should make.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Town hall prep</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Draft talking points for the [Month] town hall from the latest results, leadership priorities and recent employee questions I&#x27;ve shared. Keep it to five messages, each with one supporting fact and its source, and list the hard questions we should expect.</p>
+</div></div></section><section class="role-group" data-role="Board &amp; corporate secretary"><h3>Board &amp; corporate secretary</h3><div class="grid"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Board calendar &amp; deadlines</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build the board and committee calendar for [Fiscal Year] from the meeting schedule, charters and last year&#x27;s calendar. For each meeting, list the required agenda items, paper deadlines and owners. Flag clashes with close, earnings or holidays.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Minutes &amp; action log</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">From the draft minutes and notes of the [Date] board meeting, build an action log: each action, owner, due date and the minute it comes from. Draft reminder notes to owners for my approval.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Pack consistency check</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Check the [Quarter] board pack against the committee papers and last quarter&#x27;s pack. List every figure that appears more than once with different values, every number without a source, and any statement that contradicts a prior paper.</p>
+</div></div></section><section class="role-group" data-role="Executive assistant"><h3>Executive assistant</h3><div class="grid"><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Meeting request triage</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Triage open meeting requests and calendar conflicts for [Executive] for [Planning Window]. Classify each as Accept, Delegate, Shorten, Handle by email, Defer or Decline, with the reason. Propose up to three slots for each one to accept and name what would move. Draft replies in the executive&#x27;s tone. Do not accept, decline, move or send anything until I approve it.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Trip pack</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Build the trip pack for [Executive]&#x27;s visit to [Sites / Customers] on [Dates]. Include a timed itinerary with flights, ground transport, time zones and buffers, a one-page brief for each site (purpose, hosts, open commitments), and a list of missing confirmations.</p>
+</div><div class="prompt">
+  <div class="prompt-head"><span class="prompt-label">Year-ahead rhythm</span><button type="button" class="copy" aria-label="Copy prompt">Copy</button></div>
+  <p class="prompt-text">Design the year-ahead calendar for [Executive] for [Fiscal Year]. Overlay the board and committee calendar, budget and close cycle, key customer events and holidays across [Regions]. Mark fixed anchors, prep windows to protect, and collisions to resolve now.</p>
+</div></div></section>
+  <p class="empty" id="empty">No prompts match that search.</p>
+</div></section>
+
+<section class="block" id="fit"><div class="wrap">
+  <h2>Cowork or an agent? Both have a place</h2>
+  <p class="section-sub">Most leadership work fits one or the other; some needs both, or data work first.</p>
+  <div class="fit">
+    <div class="start"><span class="chip">RECOMMENDED START</span><h3>Use Cowork when</h3>
+      <ul><li>One person starts it</li><li>The data is in Microsoft 365 or files you can share</li><li>The result is a brief, workbook, deck or analysis</li><li>A person reviews it, and it can run on a schedule</li></ul></div>
+    <div><span class="chip grey">LATER WAVES</span><h3>Use an agent when</h3>
+      <ul><li>Many people or customers use it</li><li>It reads from or writes to ERP or CRM</li><li>An event triggers it, such as a past-due invoice</li><li>It must be governed and always on</li></ul></div>
+  </div>
+  <p class="both">Both is common: Cowork builds the brief or designs the process, and an agent runs it once it has to update ERP or CRM or serve a whole team.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Prompts are adapted from Microsoft's Cowork scenario library and field experience. Replace bracketed placeholders with your own details. Cowork works only with data you already have access to; review every output before you share it.</p>
+  <p>Prepared by your Microsoft account team for the December 2026 Cowork session · 34 prompts</p>
+</div></footer>
+
+<script>
+(function () {
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } finally { document.body.removeChild(ta); }
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button.copy'); if (!b) return;
+    var t = b.closest('.prompt').querySelector('.prompt-text').textContent;
+    copyText(t).then(function () {
+      b.textContent = 'Copied'; b.classList.add('done');
+      setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+    }, function () { b.textContent = 'Select & copy'; });
+  });
+  var filters = document.querySelectorAll('.filter'), groups = document.querySelectorAll('.role-group'),
+      search = document.querySelector('.search'), empty = document.getElementById('empty'), current = 'all';
+  function apply() {
+    var q = (search.value || '').trim().toLowerCase(), shown = 0;
+    groups.forEach(function (g) {
+      var roleOk = current === 'all' || g.getAttribute('data-role') === current, any = 0;
+      g.querySelectorAll('.prompt').forEach(function (p) {
+        var ok = roleOk && (!q || p.textContent.toLowerCase().indexOf(q) > -1);
+        p.style.display = ok ? '' : 'none'; if (ok) any++;
+      });
+      g.style.display = any ? '' : 'none'; shown += any;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  filters.forEach(function (f) {
+    f.addEventListener('click', function () {
+      filters.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-pressed', 'false'); });
+      f.classList.add('active'); f.setAttribute('aria-pressed', 'true'); current = f.getAttribute('data-filter'); apply();
+    });
+  });
+  search.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>
